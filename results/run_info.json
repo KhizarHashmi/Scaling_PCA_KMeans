@@ -1,0 +1,67 @@
+{
+  "data": {
+    "rows": 13611,
+    "features": 16,
+    "missing": 0,
+    "duplicate_rows": 68,
+    "varieties": 7,
+    "fit_rows": 10888,
+    "holdout_rows": 2723,
+    "std_ratio": 49011593.660113975
+  },
+  "rotation_check": {
+    "J_raw": 625112600641.3076,
+    "J_rotated": 625112600641.3077,
+    "relative_difference": 1.9527731863790166e-16,
+    "ari_between_partitions": 1.0
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "settings": {
+    "CI_RESAMPLES": 2000,
+    "CI_SEED": 7,
+    "DATA_URL": "https://archive.ics.uci.edu/static/public/602/dry+bean+dataset.zip",
+    "FIT_SEED": 0,
+    "GAP_N_INIT": 3,
+    "GAP_REFERENCES": 20,
+    "HOLDOUT_SHARE": 0.2,
+    "K_RANGE": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "K_VARIETIES": 7,
+    "NULL_SEED": 11,
+    "N_BOOTSTRAP": 30,
+    "N_INIT": 10,
+    "N_RESTARTS": 30,
+    "PCA_VARIANCE": 0.95,
+    "SENSITIVITY_SPLIT_SEEDS": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ],
+    "SPLIT_SEED": 2026
+  },
+  "seconds": 198.1
+}
