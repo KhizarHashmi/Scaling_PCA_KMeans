@@ -1,6 +1,6 @@
 """Build the notebooks from src/, so a notebook can never drift from the code.
 
-The full-study notebook is built only once src/run_study.py and src/figures.py exist."""
+The full-study notebook is built only once src/run_study.py, src/run_evaluation.py and src/figures.py exist."""
 import re
 from pathlib import Path
 
@@ -57,13 +57,17 @@ def full_notebook():
         md("## Choosing k without labels"), code(source("selection")),
         md("## Scoring on the held-out beans"), code(source("evaluation")),
         md("## Stability"), code(source("stability")),
-        md("## Run everything"),
+        md("## Stage 1: data, recipes and the choice of k\n\n"
+           "Writes feature_scale, pca_variance, k_curves, chosen_k, sensitivity and run_info to `results/`."),
         code(source("run_study") + "\nfrom pathlib import Path\nmain('results')"),
+        md("## Stage 2: evaluation on the held-out beans and stability\n\nReads `results/chosen_k.csv` from stage 1."),
+        code(source("run_evaluation") + "\nmain('results')"),
         md("## Figures"), code(source("figures") + "\nmake_all('results')"),
         md("## Results"),
         code(SHOW + """
 info = json.load(open('results/run_info.json'))
-print(info['data']); print(info['rotation_check']); print('seconds', info['seconds'])
+print(info['data']); print(info['rotation_check'])
+print('seconds: stage 1', info['seconds'], '| stage 2', json.load(open('results/evaluation_info.json'))['seconds'])
 for f in ['chosen_k', 'scores', 'contrasts', 'stability', 'null_silhouette', 'feature_scale']:
     print(f); display(pd.read_csv(f'results/{f}.csv').round(4))
 for f in ['fig1_silhouette_by_k', 'fig2_scores_at_k7', 'fig3_stability']:
@@ -90,5 +94,5 @@ checkpoint = [
 ]
 
 save(checkpoint, "checkpoint.ipynb")
-if (SRC / "run_study.py").exists() and (SRC / "figures.py").exists():
+if all((SRC / f"{name}.py").exists() for name in ("run_study", "run_evaluation", "figures")):
     save(full_notebook(), "reproduce_study.ipynb")
