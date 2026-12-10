@@ -1,0 +1,5 @@
+recipe,components,k_silhouette,k_gap,gap_rule_met
+Raw,16,2,12,False
+Raw+PCA,1,2,3,True
+Z,16,3,12,False
+Z+PCA,4,3,5,True
