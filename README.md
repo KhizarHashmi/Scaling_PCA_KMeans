@@ -4,6 +4,10 @@ Feature scaling and PCA in k-means on the UCI Dry Bean data. Semester project fo
 
 Khizar Mohammad Hashmi (26I-8009), Alishba Abbas (26I-8032), MDS-1A.
 
+- **Paper:** [`paper/26I-8009_26I-8032_Paper.pdf`](paper/26I-8009_26I-8032_Paper.pdf)
+- **Run everything in Colab:** [open `notebooks/reproduce_study.ipynb` in Colab](https://colab.research.google.com/github/KhizarHashmi/Scaling_PCA_KMeans/blob/main/notebooks/reproduce_study.ipynb), then Runtime → Run all (about 10 minutes on CPU; the data is downloaded from UCI)
+- **Slides:** [`presentation/`](presentation/)
+
 ## Question
 
 How do z-score scaling and PCA change the clusters k-means finds on the Dry Bean data, and does the silhouette score favour the same pipeline as the hidden variety labels?
@@ -50,6 +54,8 @@ CPU only, no GPU. `notebooks/reproduce_study.ipynb` does the same in one self-co
 | `notebooks/` | Checkpoint notebook, full notebook and the script that builds them from `src/` | Alishba |
 | `results/` | Every number we report, from the scripts above | Both |
 | `docs/` | Pipeline guide, phase plan and phase notes | Both |
+| `paper/` | The final paper (PDF) | Both |
+| `presentation/` | The slides used in the presentation video | Both |
 
 ## Data
 
